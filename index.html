@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Vitalis Fisioterapia | Saúde e Movimento</title>
+</head>
+
+<body>
+
+    <div class="mascara-form" onclick="hideForm()"></div>
+
+    <header>
+        <div class="logo-header">
+            <span>VITALIS</span>
+            <small>FISIOTERAPIA</small>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#sobre">Sobre Nós</a>
+            <a href="#servicos">Tratamentos</a>
+            <a onclick="showForm()">Agende sua Avaliação</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- BANNER PRINCIPAL -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="subtitulo">
+                    SAÚDE • MOVIMENTO • QUALIDADE DE VIDA
+                </span>
+
+                <h1>
+                    Recupere seus movimentos.
+                    <span>Transforme sua qualidade de vida.</span>
+                </h1>
+
+                <p>
+                    Cuidamos de você com tratamentos personalizados,
+                    técnicas modernas e acompanhamento especializado
+                    para devolver sua liberdade de movimento.
+                </p>
+
+                <button onclick="showForm()">
+                    Agende sua avaliação
+                </button>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85"
+                    alt="Profissional da área da saúde em ambiente clínico">
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE A CLÍNICA -->
+
+        <section class="sobre-nos" id="sobre">
+
+            <div class="sobre-imagem">
+                <img
+                    src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85"
+                    alt="Atividade física e reabilitação">
+            </div>
+
+            <div class="sobre-conteudo">
+
+                <span class="subtitulo">SOBRE NOSSA CLÍNICA</span>
+
+                <h2>
+                    Seu bem-estar é nossa prioridade.
+                </h2>
+
+                <p>
+                    A Vitalis Fisioterapia nasceu com o propósito de
+                    proporcionar saúde, recuperação e qualidade de vida
+                    por meio de tratamentos fisioterapêuticos personalizados.
+                </p>
+
+                <p>
+                    Trabalhamos com profissionais qualificados, atendimento
+                    humanizado e técnicas modernas para ajudar cada paciente
+                    a recuperar sua mobilidade, reduzir dores e conquistar
+                    mais autonomia no dia a dia.
+                </p>
+
+                <button onclick="showForm()">
+                    Conheça nossos tratamentos
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVIÇOS -->
+
+        <section class="servicos" id="servicos">
+
+            <div class="section-title">
+                <span class="subtitulo">CUIDADO ESPECIALIZADO</span>
+                <h2>Nossos Tratamentos</h2>
+
+                <p>
+                    Tratamentos personalizados para atender suas
+                    necessidades em cada etapa da recuperação.
+                </p>
+            </div>
+
+            <div class="servicos-grid">
+
+                <article class="servico-card">
+                    <div class="servico-icon">🦴</div>
+                    <h3>Fisioterapia Ortopédica</h3>
+                    <p>
+                        Tratamento de lesões musculares, articulares,
+                        dores e limitações de movimento.
+                    </p>
+                </article>
+
+                <article class="servico-card">
+                    <div class="servico-icon">🏃</div>
+                    <h3>Fisioterapia Esportiva</h3>
+                    <p>
+                        Prevenção e recuperação de lesões relacionadas
+                        à prática de atividades físicas e esportes.
+                    </p>
+                </article>
+
+                <article class="servico-card">
+                    <div class="servico-icon">🧠</div>
+                    <h3>Fisioterapia Neurológica</h3>
+                    <p>
+                        Reabilitação de pacientes com alterações
+                        neurológicas e dificuldades motoras.
+                    </p>
+                </article>
+
+                <article class="servico-card">
+                    <div class="servico-icon">🩺</div>
+                    <h3>Reabilitação Pós-operatória</h3>
+                    <p>
+                        Acompanhamento fisioterapêutico para recuperação
+                        funcional após procedimentos cirúrgicos.
+                    </p>
+                </article>
+
+                <article class="servico-card">
+                    <div class="servico-icon">🧘</div>
+                    <h3>Pilates Terapêutico</h3>
+                    <p>
+                        Exercícios orientados para melhorar postura,
+                        flexibilidade, força e consciência corporal.
+                    </p>
+                </article>
+
+                <article class="servico-card">
+                    <div class="servico-icon">💪</div>
+                    <h3>Reabilitação Muscular</h3>
+                    <p>
+                        Exercícios de fortalecimento e recuperação
+                        da função muscular e mobilidade.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TÉCNICAS -->
+
+        <section class="tecnicas">
+
+            <div class="section-title">
+                <span class="subtitulo">MOVIMENTO E RECUPERAÇÃO</span>
+                <h2>Técnicas que utilizamos</h2>
+                <p>
+                    Recursos terapêuticos aplicados de acordo com
+                    a avaliação e as necessidades de cada paciente.
+                </p>
+            </div>
+
+            <div class="tecnicas-grid">
+
+                <div class="tecnica">
+                    <img
+                        src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85"
+                        alt="Exercícios de alongamento">
+                    <h3>Alongamento Terapêutico</h3>
+                </div>
+
+                <div class="tecnica">
+                    <img
+                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"
+                        alt="Exercícios de fortalecimento">
+                    <h3>Fortalecimento Muscular</h3>
+                </div>
+
+                <div class="tecnica">
+                    <img
+                        src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=85"
+                        alt="Prática de exercícios de Pilates">
+                    <h3>Pilates Terapêutico</h3>
+                </div>
+
+                <div class="tecnica">
+                    <img
+                        src="https://images.unsplash.com/photo-1600881333168-2ef49b341f30?auto=format&fit=crop&w=700&q=85"
+                        alt="Exercícios de mobilidade">
+                    <h3>Mobilidade e Equilíbrio</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAMADA PARA AÇÃO -->
+
+        <section class="agendamento">
+
+            <h2>
+                Seu corpo merece esse cuidado!
+            </h2>
+
+            <p>
+                Agende uma avaliação e descubra como podemos ajudar
+                você a ter mais saúde e qualidade de vida.
+            </p>
+
+            <button onclick="showForm()">
+                Agendar agora
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTÃO WHATSAPP -->
+
+    <a class="whatsapp"
+       href="https://wa.me/5500000000000"
+       target="_blank"
+       aria-label="Entre em contato pelo WhatsApp">
+
+        <img
+            src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png"
+            alt="WhatsApp">
+
+    </a>
+
+
+    <!-- FORMULÁRIO DE CONTATO -->
+
+    <form
+        action="https://formsubmit.co/SEUEMAIL@EMAIL.COM"
+        method="POST"
+        class="fale-conosco">
+
+        <h2>Agende sua avaliação</h2>
+
+        <p>Preencha seus dados e entraremos em contato.</p>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Seu nome"
+            required>
+
+        <input
+            type="tel"
+            name="telefone"
+            placeholder="Seu telefone"
+            required>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Seu e-mail"
+            required>
+
+        <select name="servico" required>
+            <option value="">Selecione o tratamento</option>
+            <option>Fisioterapia Ortopédica</option>
+            <option>Fisioterapia Esportiva</option>
+            <option>Fisioterapia Neurológica</option>
+            <option>Pilates Terapêutico</option>
+            <option>Reabilitação Pós-operatória</option>
+            <option>Outros</option>
+        </select>
+
+        <textarea
+            name="mensagem"
+            placeholder="Conte um pouco sobre sua necessidade">
+        </textarea>
+
+        <button type="submit">
+            Solicitar agendamento
+        </button>
+
+        <button type="button" class="fechar"
+                onclick="hideForm()">
+            Fechar
+        </button>
+
+    </form>
+
+
+    <footer>
+        <p>
+            © 2026 Vitalis Fisioterapia.
+            Todos os direitos reservados.
+        </p>
+    </footer>
+
+
+    <script>
+
+        const form = document.querySelector('.fale-conosco');
+        const background = document.querySelector('.mascara-form');
+
+        function showForm() {
+
+            form.classList.add('ativo');
+            background.classList.add('ativo');
+
+        }
+
+        function hideForm() {
+
+            form.classList.remove('ativo');
+            background.classList.remove('ativo');
+
+        }
+
+    </script>
+
+</body>
+</html>
