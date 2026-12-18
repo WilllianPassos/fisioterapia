@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -8,8 +7,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="./img/logo_fisio.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
@@ -35,7 +35,14 @@
     </header>
 
     <main>
-
+        <!-- VÍDEO DE FUNDO GLOBAL -->
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="./video/FundoBiomecanica.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+         <div class="mascara-form" onclick="hideForm()"></div>
         <!-- BANNER PRINCIPAL -->
 
         <section class="hero" id="home">
@@ -64,8 +71,7 @@
             </div>
 
             <div class="hero-image">
-                <img
-                    src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85"
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85"
                     alt="Profissional da área da saúde em ambiente clínico">
             </div>
 
@@ -77,8 +83,7 @@
         <section class="sobre-nos" id="sobre">
 
             <div class="sobre-imagem">
-                <img
-                    src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85"
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85"
                     alt="Atividade física e reabilitação">
             </div>
 
@@ -168,9 +173,11 @@
                     <div class="servico-icon">🧘</div>
                     <h3>Quiropraxia Terapêutica</h3>
                     <p>
-                        É uma prática voltada ao cuidado do sistema musculoesquelético, 
-                        principalmente da coluna vertebral e das articulações. Utiliza técnicas manuais, como ajustes articulares, para ajudar a aliviar dores, melhorar a mobilidade e a funcionalidade do corpo.
-                        É frequentemente procurada por pessoas com dores nas costas, no pescoço e desconfortos musculares
+                        É uma prática voltada ao cuidado do sistema musculoesquelético,
+                        principalmente da coluna vertebral e das articulações. Utiliza técnicas manuais, como ajustes
+                        articulares, para ajudar a aliviar dores, melhorar a mobilidade e a funcionalidade do corpo.
+                        É frequentemente procurada por pessoas com dores nas costas, no pescoço e desconfortos
+                        musculares
                     </p>
                 </article>
 
@@ -204,29 +211,25 @@
             <div class="tecnicas-grid">
 
                 <div class="tecnica">
-                    <img
-                        src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85"
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85"
                         alt="Exercícios de alongamento">
                     <h3>Alongamento Terapêutico</h3>
                 </div>
 
                 <div class="tecnica">
-                    <img
-                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"
                         alt="Exercícios de fortalecimento">
                     <h3>Fortalecimento Muscular</h3>
                 </div>
 
                 <div class="tecnica">
-                    <img
-                        src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=85"
-                        alt="Atendimento de quiropraxia"
-                    <h3>Quiropraxia Terapêutica</h3>
+                    <img src="./img/Quiroprático.png"
+                        alt="Atendimento de quiropraxia" >
+                        <h3>Quiropraxia Terapêutica</h3>
                 </div>
 
                 <div class="tecnica">
-                    <img
-                        src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=85"
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=85"
                         alt="Exercícios de mobilidade">
                     <h3>Mobilidade e Equilíbrio</h3>
                 </div>
@@ -260,46 +263,26 @@
 
     <!-- BOTÃO WHATSAPP -->
 
-    <a class="whatsapp"
-       href="https://wa.me/5500000000000"
-       target="_blank"
-       aria-label="Entre em contato pelo WhatsApp">
+    <a class="whatsapp" href="https://wa.me/5500000000000" target="_blank" aria-label="Entre em contato pelo WhatsApp">
 
-        <img
-            src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png"
-            alt="WhatsApp">
+        <img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png" alt="WhatsApp">
 
     </a>
 
 
     <!-- FORMULÁRIO DE CONTATO -->
 
-    <form
-        action="https://formsubmit.co/SEUEMAIL@EMAIL.COM"
-        method="POST"
-        class="fale-conosco">
+    <form action="https://formsubmit.co/SEUEMAIL@EMAIL.COM" method="POST" class="fale-conosco">
 
         <h2>Agende sua avaliação</h2>
 
         <p>Preencha seus dados e entraremos em contato.</p>
 
-        <input
-            type="text"
-            name="name"
-            placeholder="Seu nome"
-            required>
+        <input type="text" name="name" placeholder="Seu nome" required>
 
-        <input
-            type="tel"
-            name="telefone"
-            placeholder="Seu telefone"
-            required>
+        <input type="tel" name="telefone" placeholder="Seu telefone" required>
 
-        <input
-            type="email"
-            name="email"
-            placeholder="Seu e-mail"
-            required>
+        <input type="email" name="email" placeholder="Seu e-mail" required>
 
         <select name="servico" required>
             <option value="">Selecione o tratamento</option>
@@ -311,17 +294,14 @@
             <option>Outros</option>
         </select>
 
-        <textarea
-            name="mensagem"
-            placeholder="Conte um pouco sobre sua necessidade">
+        <textarea name="mensagem" placeholder="Conte um pouco sobre sua necessidade">
         </textarea>
 
         <button type="submit">
             Solicitar agendamento
         </button>
 
-        <button type="button" class="fechar"
-                onclick="hideForm()">
+        <button type="button" class="fechar" onclick="hideForm()">
             Fechar
         </button>
 
@@ -358,4 +338,5 @@
     </script>
 
 </body>
+
 </html>

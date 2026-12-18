@@ -1,4 +1,8 @@
 
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,23 +11,99 @@
     scroll-behavior: smooth;
 }
 
-body {
-    background-color: #f7fafc;
-    color: #263746;
+html {
+    min-height: 100%;
 }
 
-/* HEADER */
+body {
+    position: relative;
+    min-height: 100vh;
+    background: #eaf4fa;
+    color: #263746;
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+/* =========================================
+   VÍDEO GLOBAL DE FUNDO
+========================================= */
+
+.video-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #dceefa;
+}
+
+.video-background video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.82;
+    filter: brightness(0.96) contrast(1.08) saturate(1.08);
+    transform: scale(1);
+    transition: transform 8s ease;
+}
+
+/* Zoom suave no hover */
+
+body:has(.video-background:hover) .video-background video {
+    transform: scale(1.04);
+}
+
+/* Degradê transparente sobre o vídeo */
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(220, 239, 252, 0.30) 0%,
+            rgba(205, 230, 248, 0.24) 30%,
+            rgba(215, 237, 250, 0.30) 65%,
+            rgba(225, 241, 250, 0.42) 100%
+        );
+}
+
+/* =========================================
+   CONTEÚDO SOBRE O VÍDEO
+========================================= */
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 header {
     width: 100%;
-    height: 95px;
+    min-height: 95px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 7%;
-    background: #ffffff;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
-    position: relative;
+
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+
+    position: sticky;
+    top: 0;
     z-index: 5;
 }
 
@@ -60,10 +140,12 @@ header a:hover {
     color: #1597a2;
 }
 
-/* BOTÕES */
+/* =========================================
+   BOTÕES
+========================================= */
 
 button {
-    border: none;
+    border: 2px solid #2678ff;
     padding: 16px 28px;
     border-radius: 6px;
     background: #1597a2;
@@ -72,24 +154,34 @@ button {
     font-size: 13px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s ease;
+
+    /* Destaque azul externo */
+    box-shadow: 0 0 8px rgba(38, 120, 255, 0.65),
+                0 0 16px rgba(138, 182, 252, 0.35);
 }
 
 button:hover {
     background: #10717b;
+    border-color: #5595ff;
     transform: translateY(-2px);
-}
 
-/* HERO */
+    /* Brilho mais intenso ao passar o mouse */
+    box-shadow: 0 0 12px rgba(38, 120, 255, 0.9),
+                0 0 24px rgba(38, 120, 255, 0.6);
+}
+/* =========================================
+   HERO
+========================================= */
 
 .hero {
-    min-height: 650px;
+     min-height: 650px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 60px 7%;
     gap: 40px;
-    background: linear-gradient(110deg, #e8f5f6, #ffffff);
+    background: rgba(225, 241, 252, 0.12);
 }
 
 .hero-content {
@@ -97,10 +189,11 @@ button:hover {
 }
 
 .subtitulo {
-    color: #1597a2;
+    color: #04373b;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
+    
 }
 
 .hero h1 {
@@ -111,13 +204,13 @@ button:hover {
 }
 
 .hero h1 span {
-    color: #1597a2;
+    color: #243746;
 }
 
 .hero p {
     font-size: 16px;
     line-height: 1.8;
-    color: #61717e;
+    color: #000000;
     margin-bottom: 25px;
 }
 
@@ -133,9 +226,16 @@ button:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: 0.6s;
 }
 
-/* SOBRE */
+.hero-image:hover img {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   SOBRE
+========================================= */
 
 .sobre-nos {
     display: flex;
@@ -143,7 +243,10 @@ button:hover {
     justify-content: center;
     gap: 70px;
     padding: 100px 7%;
-    background: white;
+
+    background: rgba(219, 237, 250, 0.32);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 .sobre-imagem {
@@ -170,17 +273,21 @@ button:hover {
 }
 
 .sobre-conteudo p {
-    color: #61717e;
+    color: #101f27;
     line-height: 1.8;
     margin-bottom: 15px;
     font-size: 15px;
 }
 
-/* SERVIÇOS */
+/* =========================================
+   SERVIÇOS
+========================================= */
 
 .servicos {
     padding: 100px 7%;
-    background: #f3f8fa;
+    background: rgba(211, 232, 248, 0.35);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 .section-title {
@@ -195,7 +302,7 @@ button:hover {
 }
 
 .section-title p {
-    color: #61717e;
+    color: #000000;
     font-size: 15px;
     line-height: 1.7;
 }
@@ -207,16 +314,18 @@ button:hover {
 }
 
 .servico-card {
-    background: white;
+    background: rgba(255, 255, 255, 0.88);
     padding: 35px 25px;
     border-radius: 12px;
     transition: 0.3s;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.7);
 }
 
 .servico-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.09);
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
 }
 
 .servico-icon {
@@ -231,16 +340,21 @@ button:hover {
 }
 
 .servico-card p {
-    color: #61717e;
+    color: #526571;
     font-size: 14px;
     line-height: 1.8;
 }
 
-/* TÉCNICAS */
+/* =========================================
+   TÉCNICAS
+========================================= */
 
 .tecnicas {
     padding: 100px 7%;
-    background: white;
+
+    background: rgba(255,255,255,0.40);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
 }
 
 .tecnicas-grid {
@@ -252,8 +366,8 @@ button:hover {
 .tecnica {
     overflow: hidden;
     border-radius: 12px;
-    background: #f3f8fa;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    background: rgba(255,255,255,0.90);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
 .tecnica img {
@@ -273,12 +387,20 @@ button:hover {
     font-size: 16px;
 }
 
-/* AGENDAMENTO */
+/* =========================================
+   AGENDAMENTO
+========================================= */
 
 .agendamento {
     text-align: center;
     padding: 90px 20px;
-    background: linear-gradient(120deg, #147d89, #1597a2);
+
+    background: linear-gradient(
+        120deg,
+        rgba(20,125,137,0.93),
+        rgba(21,151,162,0.90)
+    );
+
     color: white;
 }
 
@@ -301,13 +423,15 @@ button:hover {
     background: #e8f5f6;
 }
 
-/* WHATSAPP */
+/* =========================================
+   WHATSAPP
+========================================= */
 
 .whatsapp {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    z-index: 2;
+    z-index: 5;
 }
 
 .whatsapp img {
@@ -315,7 +439,9 @@ button:hover {
     height: 60px;
 }
 
-/* FORMULÁRIO */
+/* =========================================
+   FORMULÁRIO
+========================================= */
 
 .mascara-form {
     visibility: hidden;
@@ -323,7 +449,7 @@ button:hover {
     position: fixed;
     inset: 0;
     z-index: 6;
-    background: rgba(10, 30, 40, 0.75);
+    background: rgba(10,30,40,0.75);
     transition: 0.3s;
 }
 
@@ -338,13 +464,18 @@ button:hover {
     left: 50%;
     width: 380px;
     max-width: calc(100% - 30px);
+    max-height: 90vh;
+    overflow-y: auto;
+
     display: flex;
     flex-direction: column;
     gap: 15px;
     padding: 30px;
+
     background: white;
     border-radius: 12px;
     z-index: 7;
+
     transform: translate(-50%, -50%) scale(0.8);
     opacity: 0;
     visibility: hidden;
@@ -367,7 +498,9 @@ button:hover {
     font-size: 13px;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
     width: 100%;
     padding: 12px;
     border-radius: 5px;
@@ -386,22 +519,27 @@ textarea {
     margin-top: 0;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
     text-align: center;
     padding: 25px;
-    background: #20333e;
+
+    background: rgba(32,51,62,0.92);
     color: white;
     font-size: 13px;
 }
 
-/* RESPONSIVIDADE */
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 1000px) {
 
     header {
-        height: auto;
+        min-height: auto;
         padding: 20px;
         flex-direction: column;
         gap: 20px;
@@ -450,13 +588,13 @@ footer {
     .tecnicas-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 600px) {
 
     .logo-header {
         font-size: 22px;
+        text-align: center;
     }
 
     nav {
@@ -489,4 +627,25 @@ footer {
         font-size: 27px;
     }
 
+    .video-background video {
+        opacity: 0.35;
+    }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .video-background video {
+        transform: none !important;
+    }
 }
