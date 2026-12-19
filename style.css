@@ -121,6 +121,37 @@ header {
     letter-spacing: 4px;
 }
 
+/* =========================================
+   LOGO MARCA
+========================================= */
+
+.logo-marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+}
+
+.logo-marca img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    display: block;
+}
+
+/* .logo-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+} */
+
+
+.logo-marca,
+.logo-header {
+    flex-shrink: 0;
+}
+
+
 nav {
     display: flex;
     align-items: center;
@@ -410,8 +441,13 @@ button:hover {
 }
 
 .agendamento p {
-    margin-bottom: 25px;
+    
+    margin: 0 auto 25px auto;
     line-height: 1.8;
+    max-width: 650px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 .agendamento button {
@@ -648,4 +684,15 @@ footer {
     .video-background video {
         transform: none !important;
     }
+}
+
+.servico-card ul {
+    text-align: left;
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+.servico-card li {
+    margin-bottom: 8px;
+    line-height: 1.5;
 }
