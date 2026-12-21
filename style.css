@@ -704,11 +704,14 @@ footer {
     text-align: left;
     padding-left: 20px;
     margin-top: 15px;
+    list-style: none;
+    padding-left: 0;
 }
 
 .servico-card li {
     margin-bottom: 8px;
     line-height: 1.5;
+    list-style: none;
 }
 .localizacao {
     display: block;
@@ -717,6 +720,7 @@ footer {
     text-align: center;
     position: relative;
     z-index: 1;
+
 }
 
 .mapa-container {
