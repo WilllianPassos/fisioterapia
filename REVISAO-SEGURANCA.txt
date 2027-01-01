@@ -1,0 +1,6 @@
+Projeto revisado: Fisioterapia
+Arquivos alterados: index.html
+Arquivos adicionados: script.js, .htaccess, README-SEGURANCA.md, REVISAO-SEGURANCA.txt
+Arquivo CSS preservado: style.css
+Assets preservados: img/ e video/
+Diretório .git excluído do pacote de entrega.

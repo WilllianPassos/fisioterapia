@@ -1,0 +1,30 @@
+# ============================================================
+# CABEÇALHOS DE SEGURANÇA — APACHE / HOSTINGER
+# ============================================================
+# Este arquivo só é aplicado quando a hospedagem usa Apache
+# e permite o uso de mod_headers. Faça o teste em uma cópia/staging
+# antes de substituir os arquivos do site publicado.
+#
+# IMPORTANTE:
+# - Se o site estiver atrás de proxy/CDN, confirme como HTTPS é detectado.
+# - HSTS é enviado somente quando a conexão já está em HTTPS.
+# - A CSP abaixo foi alinhada aos recursos encontrados neste projeto:
+#   Google Fonts, Google Maps incorporado e envio do formulário ao Formcarry.
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "DENY"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # CSP: bloqueia scripts inline e restringe as origens usadas pelo projeto.
+    # Se adicionar outro serviço externo no futuro, revise a diretiva correspondente.
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://formcarry.com; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; upgrade-insecure-requests"
+
+    # HSTS: habilita somente em HTTPS. Não inclui subdomínios nem preload,
+    # evitando impor HTTPS a outros serviços/domínios sem validação prévia.
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Não permite listar o conteúdo das pastas.
+Options -Indexes

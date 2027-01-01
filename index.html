@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Segurança: reduz o envio de informações da página de origem a outros sites. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- Segurança: impede que recursos tentem acessar APIs desnecessárias do dispositivo. -->
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +22,7 @@
 
 <body>
 
-    <div class="mascara-form" onclick="hideForm()"></div>
+    <div class="mascara-form" data-action="hide-form"></div>
 
     <header>
 
@@ -35,7 +39,7 @@
             <a href="#home">Home</a>
             <a href="#sobre">Sobre Nós</a>
             <a href="#servicos">Tratamentos</a>
-            <a onclick="showForm()">Agende sua Avaliação</a>
+            <a href="#agendamento" data-action="show-form">Agende sua Avaliação</a>
         </nav>
     </header>
 
@@ -47,7 +51,7 @@
             </video>
             <div class="video-overlay"></div>
         </div>
-        <div class="mascara-form" onclick="hideForm()"></div>
+        <div class="mascara-form" data-action="hide-form"></div>
         <!-- BANNER PRINCIPAL -->
 
         <section class="hero" id="home">
@@ -69,7 +73,7 @@
                     para devolver sua liberdade de movimento.
                 </p>
 
-                <button onclick="showForm()">
+                <button type="button" data-action="show-form">
                     Agende sua avaliação
                 </button>
 
@@ -117,7 +121,7 @@
                     mais autonomia no dia a dia.
                 </p>
 
-                <button onclick="showForm()">
+                <button type="button" data-action="show-form">
                     Conheça nossos tratamentos
                 </button>
 
@@ -276,7 +280,7 @@
 
             </p>
 
-            <button onclick="showForm()">
+            <button type="button" data-action="show-form">
                 Agendar agora
             </button>
 
@@ -287,7 +291,7 @@
 
     <!-- BOTÃO WHATSAPP -->
 
-    <a class="whatsapp" href="https://wa.me/5521976804148" target="_blank" aria-label="Entre em contato pelo WhatsApp">
+    <a class="whatsapp" href="https://wa.me/5521976804148" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Entre em contato pelo WhatsApp">
 
         <img src="./img/whatsapp.png" alt="WhatsApp">
 
@@ -296,17 +300,18 @@
 
     <!-- FORMULÁRIO DE CONTATO -->
 
-    <form action="https://formcarry.com/s/HOf9hv3xGQh" method="POST" class="fale-conosco">
+    <!-- O endpoint abaixo é do Formcarry (não forms.app). Foi mantido para preservar o envio atual. -->
+    <form action="https://formcarry.com/s/HOf9hv3xGQh" method="POST" class="fale-conosco" id="agendamento" accept-charset="UTF-8">
 
         <h2>Agende sua avaliação</h2>
 
         <p>Preencha seus dados e entraremos em contato.</p>
 
-        <input type="text" name="name" placeholder="Seu nome" required>
+        <input type="text" name="name" placeholder="Seu nome" required autocomplete="name" maxlength="100">
 
-        <input type="tel" name="telefone" placeholder="Seu telefone" required>
+        <input type="tel" name="telefone" placeholder="Seu telefone" required autocomplete="tel" inputmode="tel" maxlength="25">
 
-        <input type="email" name="email" placeholder="Seu e-mail" required>
+        <input type="email" name="email" placeholder="Seu e-mail" required autocomplete="email" maxlength="254">
 
         <select name="servico" required>
             <option value="">Selecione o tratamento</option>
@@ -317,14 +322,14 @@
             <option>Reabilitação Muscular</option>
         </select>
 
-        <textarea name="mensagem" placeholder="Conte um pouco sobre sua necessidade">
+        <textarea name="mensagem" placeholder="Conte um pouco sobre sua necessidade" maxlength="2000">
         </textarea>
 
         <button type="submit">
             Solicitar agendamento
         </button>
 
-        <button type="button" class="fechar" onclick="hideForm()">
+        <button type="button" class="fechar" data-action="hide-form">
             Fechar
         </button>
 
@@ -341,7 +346,7 @@
 
         <div class="mapa-container">
 
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3688.4663671166245!2d-42.967306!3d-22.411465999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x984cc5935dc68b%3A0xbbb73d7750be232f!2sTv.%20Ranulfo%20F%C3%A9o%2C%2036%20-%20Sl%20216%20-%20V%C3%A1rzea%2C%20Teres%C3%B3polis%20-%20RJ%2C%2025953-650!5e0!3m2!1spt-BR!2sbr!4v1797779483419!5m2!1spt-BR!2sbr" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3688.4663671166245!2d-42.967306!3d-22.411465999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x984cc5935dc68b%3A0xbbb73d7750be232f!2sTv.%20Ranulfo%20F%C3%A9o%2C%2036%20-%20Sl%20216%20-%20V%C3%A1rzea%2C%20Teres%C3%B3polis%20-%20RJ%2C%2025953-650!5e0!3m2!1spt-BR!2sbr!4v1797779483419!5m2!1spt-BR!2sbr" width="400" height="300" title="Mapa de localização da clínica" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
                 
             </iframe>
 
@@ -357,27 +362,8 @@
     </footer>
 
 
-    <script>
-
-        const form = document.querySelector('.fale-conosco');
-        const background = document.querySelector('.mascara-form');
-
-        function showForm() {
-
-            form.classList.add('ativo');
-            background.classList.add('ativo');
-
-        }
-
-        function hideForm() {
-
-            form.classList.remove('ativo');
-            background.classList.remove('ativo');
-
-        }
-
-    </script>
-
+    <!-- JavaScript externo: permite bloquear scripts inline pela política CSP do servidor. -->
+    <script src="./script.js" defer></script>
 </body>
 
 </html>
